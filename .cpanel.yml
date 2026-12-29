@@ -1,0 +1,10 @@
+---
+# Runs on the server when "Deploy HEAD Commit" is clicked in cPanel > Git Version Control.
+# Copies the browser files to the web root. Uploaded photos (image/), private uploads,
+# .env, .htaccess and index.php are never touched.
+deployment:
+  tasks:
+    - export WEBROOT=/home/terrarw/public_html/rent.terra.rw
+    - /bin/cp -R public/css $WEBROOT/
+    - /bin/cp -R public/images $WEBROOT/
+    - /bin/cp public/favicon.ico public/robots.txt $WEBROOT/

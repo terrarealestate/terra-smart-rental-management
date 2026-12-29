@@ -27,3 +27,6 @@ Thumbs.db
 # Uploaded files (custom local storage)
 /uploads/
 /public/image/
+
+# Written by the app in debug mode; tracked copies block git pull on the server
+/storage/framework/lang-missing-*.json

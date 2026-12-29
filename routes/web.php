@@ -26,7 +26,6 @@ use App\Http\Controllers\PropertyManager\MaintenanceRequestController as Manager
 use App\Http\Controllers\TenantPortal\RentalController;
 use App\Http\Controllers\TenantPortal\ProfileController as TenantProfileController;
 use App\Http\Controllers\TenantPortal\DashboardController as TenantDashboardController;
-use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -589,15 +588,6 @@ Route::middleware(['auth'])
         Route::patch('/maintenance-requests/{maintenanceRequest}/status', [ManagerMaintenanceRequestController::class, 'updateStatus'])
             ->name('maintenance-requests.status');
     });
-
-// route to run seeder for testing purposes
-Route::get('/run-seeder', function () {
-    Artisan::call('db:seed', [
-        '--class' => 'Database\\Seeders\\TestSeeder',
-        '--force' => true,
-    ]);
-    return 'Seeder executed successfully.';
-});
 
 // Messaging & notifications (brief §12–13) — shared by every signed-in role.
 Route::middleware('auth')->group(function () {
